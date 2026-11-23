@@ -214,8 +214,8 @@ const ROUTINES = {
     {id:'squat', name:'스쿼트 (가볍게)', gear:'스미스머신', sets:2, min:10, target:10, w:true, inc:null, start:20, restSec:90},
     {id:'bench', name:'인클라인 스미스 벤치', gear:'스미스머신', sets:3, min:8, target:12, w:true, inc:5, start:20, restSec:120, warm:'평소 무게의 절반으로 10개 워밍업 후 시작'},
     {id:'military', name:'스미스 밀리터리프레스', gear:'스미스머신', sets:3, min:8, target:12, w:true, inc:5, start:20, restSec:120},
-    {id:'lateral', name:'케이블 사레레', gear:'케이블', sets:3, min:12, target:20, w:true, inc:5, start:5, restSec:60},
-    {id:'hammer', name:'케이블 해머컬', gear:'케이블', sets:2, min:10, target:15, w:true, inc:5, start:10, ss:true, restSec:0},
+    {id:'lateral', name:'케이블 사레레', gear:'케이블', sets:3, min:12, target:20, w:true, inc:5, start:5, restSec:90},
+    {id:'hammer', name:'케이블 해머컬 (로프·양손)', gear:'케이블', sets:2, min:10, target:15, w:true, inc:5, start:10, ss:true, restSec:0, warm:'로프를 양손으로 잡고 팔꿈치를 옆구리에 고정. 무게는 양팔 합계'},
     {id:'pushdown', name:'케이블 푸쉬다운', gear:'케이블', sets:2, min:12, target:20, w:true, inc:5, start:15, restSec:90}
   ]},
   back: { name:'등', color:'var(--back)', ex:[
@@ -224,8 +224,8 @@ const ROUTINES = {
     {id:'squat', name:'스쿼트 (가볍게)', gear:'스미스머신', sets:2, min:10, target:10, w:true, inc:null, start:20, restSec:90},
     {id:'pullup', name:'풀업', gear:'풀업바', sets:3, min:8, target:12, w:false, inc:5, start:5, restSec:120, warm:'매달리기 10초 + 2~3개 워밍업 후 시작'},
     {id:'row', name:'시티드로우 (등 상부)', gear:'시티드로우 머신', sets:3, min:10, target:15, w:true, inc:5, start:40, restSec:120},
-    {id:'lateral', name:'케이블 사레레', gear:'케이블', sets:3, min:12, target:20, w:true, inc:5, start:5, restSec:60},
-    {id:'hammer', name:'케이블 해머컬', gear:'케이블', sets:2, min:10, target:15, w:true, inc:5, start:10, ss:true, restSec:0},
+    {id:'lateral', name:'케이블 사레레', gear:'케이블', sets:3, min:12, target:20, w:true, inc:5, start:5, restSec:90},
+    {id:'hammer', name:'케이블 해머컬 (로프·양손)', gear:'케이블', sets:2, min:10, target:15, w:true, inc:5, start:10, ss:true, restSec:0, warm:'로프를 양손으로 잡고 팔꿈치를 옆구리에 고정. 무게는 양팔 합계'},
     {id:'pushdown', name:'케이블 푸쉬다운', gear:'케이블', sets:2, min:12, target:20, w:true, inc:5, start:15, restSec:90}
   ]}
 };
@@ -432,7 +432,11 @@ function stepInfo(st){
     const lw=wOf(last,st.i);
     prev = `지난번 ${hasW(lw)?fmtW(lw)+'kg × ':''}${last.reps[st.i]}회`;
   }
-  return {e, title:e.name, sub:`${st.i+1}/${e.sets}세트 · ${tgt}${w}`, prev};
+  const lastSet = st.i===e.sets-1;
+  const rir = e.id==='squat' ? '3~4개 여유 남기고 멈추기 (가볍게 유지)'
+            : lastSet ? '마지막 세트: 자세가 무너지기 직전(0~1개 여유)까지'
+            : '1~2개 더 할 수 있을 때 멈추기';
+  return {e, title:e.name, sub:`${st.i+1}/${e.sets}세트 · ${tgt}${w}`, prev, rir};
 }
 
 function renderGuide(){
@@ -471,7 +475,7 @@ function renderGuide(){
         <div class="g-row"><button class="g-btn" data-act="setStart">세트 시작</button></div>${stopLink}`;
     } else if(wk.phase==='work'){
       guide.className='guide on';
-      html=`<div class="g-lbl">운동 중</div><div class="g-title">${info.title}</div><div class="g-sub">${info.sub}</div>${info.prev?`<div class="g-prevrec">${info.prev} — 이것보다 하나 더!</div>`:''}
+      html=`<div class="g-lbl">운동 중</div><div class="g-title">${info.title}</div><div class="g-sub">${info.sub}</div>${info.prev?`<div class="g-prevrec">${info.prev} — 이것보다 하나 더!</div>`:''}<div class="g-sub" style="margin-top:4px">${info.rir}</div>
         <div class="g-clock" id="gclock">0:00</div>
         <div class="g-row"><button class="g-btn" data-act="setEnd">세트 끝</button></div>${stopLink}`;
     } else if(wk.phase==='rest'){
