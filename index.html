@@ -223,13 +223,13 @@ const ROUTINES = {
     {id:'legraise', name:'레그레이즈', gear:'매트', sets:1, min:10, target:20, w:false, inc:5, start:5, restSec:60},
     {id:'legpress', name:'시티드 레그프레스', gear:'레그프레스 머신', sets:2, min:12, target:15, w:true, inc:5, start:40, restSec:90, warm:'가벼운 무게로 15개 워밍업 후 시작. 발은 발판 중간~위쪽, 무릎은 끝까지 펴서 잠그지 않기'},
     {id:'pullup', name:'풀업', gear:'풀업바', sets:3, min:8, target:12, w:false, inc:5, start:5, restSec:120, warm:'매달리기 10초 + 2~3개 워밍업 후 시작'},
-    {id:'row', name:'시티드로우 (등 상부)', gear:'시티드로우 머신', sets:3, min:10, target:15, w:true, inc:5, start:40, restSec:120},
+    {id:'latpull', name:'와이드 랫풀다운', gear:'랫풀다운 머신', sets:3, min:10, target:15, w:true, inc:5, start:40, restSec:120, warm:'바를 어깨너비의 1.5배로 넓게 잡고 가슴 위쪽으로 당기기. 몸을 뒤로 많이 젖히지 말고, 아래에서 날개뼈를 모아 1초 멈춤'},
     {id:'lateral', name:'케이블 사레레', gear:'케이블', sets:3, min:12, target:20, w:true, inc:5, start:5, restSec:90},
     {id:'hammer', name:'케이블 해머컬 (로프·양손)', gear:'케이블', sets:2, min:10, target:15, w:true, inc:5, start:10, ss:true, restSec:0, warm:'로프를 양손으로 잡고 팔꿈치를 옆구리에 고정. 무게는 양팔 합계'},
     {id:'pushdown', name:'케이블 푸쉬다운', gear:'케이블', sets:2, min:12, target:20, w:true, inc:5, start:15, restSec:90}
   ]}
 };
-const OLD_NAMES = { cgpushup:'좁은그립 푸쉬업', squat:'스쿼트' };
+const OLD_NAMES = { cgpushup:'좁은그립 푸쉬업', squat:'스쿼트', row:'시티드로우 (등 상부)' };
 
 let state = { sessions:[], body:[], rest:{}, move:{diff:60, same:30}, photos:[] };
 let cmp = { pose:'정면', a:'', b:'' };
