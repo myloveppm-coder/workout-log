@@ -211,7 +211,7 @@ const ROUTINES = {
   chest: { name:'가슴', color:'var(--chest)', ex:[
     {id:'crunch', name:'크런치', gear:'매트', sets:1, min:12, target:25, w:false, inc:5, start:5, ss:true, restSec:0},
     {id:'legraise', name:'레그레이즈', gear:'매트', sets:1, min:10, target:20, w:false, inc:5, start:5, restSec:60},
-    {id:'squat', name:'스쿼트 (가볍게)', gear:'스미스머신', sets:2, min:10, target:10, w:true, inc:null, start:20, restSec:90},
+    {id:'legpress', name:'시티드 레그프레스', gear:'레그프레스 머신', sets:2, min:12, target:15, w:true, inc:5, start:40, restSec:90, warm:'가벼운 무게로 15개 워밍업 후 시작. 발은 발판 중간~위쪽, 무릎은 끝까지 펴서 잠그지 않기'},
     {id:'bench', name:'인클라인 스미스 벤치', gear:'스미스머신', sets:3, min:8, target:12, w:true, inc:5, start:20, restSec:120, warm:'평소 무게의 절반으로 10개 워밍업 후 시작'},
     {id:'military', name:'스미스 밀리터리프레스', gear:'스미스머신', sets:3, min:8, target:12, w:true, inc:5, start:20, restSec:120},
     {id:'lateral', name:'케이블 사레레', gear:'케이블', sets:3, min:12, target:20, w:true, inc:5, start:5, restSec:90},
@@ -221,7 +221,7 @@ const ROUTINES = {
   back: { name:'등', color:'var(--back)', ex:[
     {id:'crunch', name:'크런치', gear:'매트', sets:1, min:12, target:25, w:false, inc:5, start:5, ss:true, restSec:0},
     {id:'legraise', name:'레그레이즈', gear:'매트', sets:1, min:10, target:20, w:false, inc:5, start:5, restSec:60},
-    {id:'squat', name:'스쿼트 (가볍게)', gear:'스미스머신', sets:2, min:10, target:10, w:true, inc:null, start:20, restSec:90},
+    {id:'legpress', name:'시티드 레그프레스', gear:'레그프레스 머신', sets:2, min:12, target:15, w:true, inc:5, start:40, restSec:90, warm:'가벼운 무게로 15개 워밍업 후 시작. 발은 발판 중간~위쪽, 무릎은 끝까지 펴서 잠그지 않기'},
     {id:'pullup', name:'풀업', gear:'풀업바', sets:3, min:8, target:12, w:false, inc:5, start:5, restSec:120, warm:'매달리기 10초 + 2~3개 워밍업 후 시작'},
     {id:'row', name:'시티드로우 (등 상부)', gear:'시티드로우 머신', sets:3, min:10, target:15, w:true, inc:5, start:40, restSec:120},
     {id:'lateral', name:'케이블 사레레', gear:'케이블', sets:3, min:12, target:20, w:true, inc:5, start:5, restSec:90},
@@ -229,7 +229,7 @@ const ROUTINES = {
     {id:'pushdown', name:'케이블 푸쉬다운', gear:'케이블', sets:2, min:12, target:20, w:true, inc:5, start:15, restSec:90}
   ]}
 };
-const OLD_NAMES = { cgpushup:'좁은그립 푸쉬업' };
+const OLD_NAMES = { cgpushup:'좁은그립 푸쉬업', squat:'스쿼트' };
 
 let state = { sessions:[], body:[], rest:{}, move:{diff:60, same:30}, photos:[] };
 let cmp = { pose:'정면', a:'', b:'' };
@@ -433,7 +433,7 @@ function stepInfo(st){
     prev = `지난번 ${hasW(lw)?fmtW(lw)+'kg × ':''}${last.reps[st.i]}회`;
   }
   const lastSet = st.i===e.sets-1;
-  const rir = e.id==='squat' ? '3~4개 여유 남기고 멈추기 (가볍게 유지)'
+  const rir = e.id==='legpress' ? '2~3개 여유 남기고 멈추기 (무릎 편하게)'
             : lastSet ? '마지막 세트: 자세가 무너지기 직전(0~1개 여유)까지'
             : '1~2개 더 할 수 있을 때 멈추기';
   return {e, title:e.name, sub:`${st.i+1}/${e.sets}세트 · ${tgt}${w}`, prev, rir};
