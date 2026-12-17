@@ -212,8 +212,8 @@ const ROUTINES = {
     {id:'crunch', name:'크런치', gear:'매트', sets:1, min:12, target:25, w:false, inc:5, start:5, ss:true, restSec:0},
     {id:'legraise', name:'레그레이즈', gear:'매트', sets:1, min:10, target:20, w:false, inc:5, start:5, restSec:60},
     {id:'legpress', name:'시티드 레그프레스', gear:'레그프레스 머신', sets:2, min:12, target:15, w:true, inc:5, start:40, restSec:90, warm:'가벼운 무게로 15개 워밍업 후 시작. 발은 발판 중간~위쪽, 무릎은 끝까지 펴서 잠그지 않기'},
-    {id:'bench', name:'인클라인 스미스 벤치', gear:'스미스머신', sets:3, min:8, target:12, w:true, inc:5, start:20, restSec:120, warm:'평소 무게의 절반으로 10개 워밍업 후 시작'},
-    {id:'military', name:'스미스 밀리터리프레스', gear:'스미스머신', sets:3, min:8, target:12, w:true, inc:5, start:20, restSec:120},
+    {id:'chestpress', name:'체스트프레스 머신', gear:'체스트프레스 머신', sets:3, min:8, target:12, w:true, inc:5, start:30, restSec:120, warm:'평소 무게의 절반으로 10개 워밍업 후 시작. 손잡이가 가슴 중간~아래 높이에 오게 의자 맞추기, 날개뼈 모으고 가슴 펴기'},
+    {id:'shoulderpress', name:'숄더프레스 머신', gear:'숄더프레스 머신', sets:3, min:8, target:12, w:true, inc:5, start:20, restSec:120, warm:'손잡이가 어깨 높이에 오게 의자 맞추기. 허리를 등받이에 붙이고, 팔꿈치는 몸보다 살짝 앞에'},
     {id:'lateral', name:'케이블 사레레', gear:'케이블', sets:3, min:12, target:20, w:true, inc:5, start:5, restSec:90},
     {id:'hammer', name:'케이블 해머컬 (로프·양손)', gear:'케이블', sets:2, min:10, target:15, w:true, inc:5, start:10, ss:true, restSec:0, warm:'로프를 양손으로 잡고 팔꿈치를 옆구리에 고정. 무게는 양팔 합계'},
     {id:'pushdown', name:'케이블 푸쉬다운', gear:'케이블', sets:2, min:12, target:20, w:true, inc:5, start:15, restSec:90}
@@ -229,7 +229,7 @@ const ROUTINES = {
     {id:'pushdown', name:'케이블 푸쉬다운', gear:'케이블', sets:2, min:12, target:20, w:true, inc:5, start:15, restSec:90}
   ]}
 };
-const OLD_NAMES = { cgpushup:'좁은그립 푸쉬업', squat:'스쿼트', row:'시티드로우 (등 상부)' };
+const OLD_NAMES = { cgpushup:'좁은그립 푸쉬업', squat:'스쿼트', row:'시티드로우 (등 상부)', bench:'인클라인 스미스 벤치', military:'스미스 밀리터리프레스' };
 
 let state = { sessions:[], body:[], rest:{}, move:{diff:60, same:30}, photos:[] };
 let cmp = { pose:'정면', a:'', b:'' };
